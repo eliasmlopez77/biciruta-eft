@@ -57,7 +57,7 @@ public class Validador {
             throw new IllegalArgumentException("El campo " + nombreCampo + " debe estar entre " + min + " y " + max);
         }
         return valor;
-    }
+
 
 
 }
