@@ -44,7 +44,7 @@ public class BicicletaConvencional extends Bicicleta {
 
     // Calcula el costo total del arriendo convencional con recargo si es de tipo montaña
     @Override
-    public double calcularCostoArriendo() {
+    public int calcularCostoArriendo() {
         int total = getDiasArriendo() * TARIFA_DIARIA;
         if (tipoTerreno == TipoTerreno.MONTANA) {
             total += RECARGO_MONTANA;

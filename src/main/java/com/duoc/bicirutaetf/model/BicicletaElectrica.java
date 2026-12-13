@@ -45,7 +45,7 @@ public class BicicletaElectrica extends Bicicleta {
 
     // Calcula el costo total del arriendo eléctrico, con recargo si la potencia es mayor a 500 watts
     @Override
-    public double calcularCostoArriendo(); {
+    public int calcularCostoArriendo() {
         int total = getDiasArriendo() * TARIFA_DIARIA;
         if (potenciaWatts > 500) {
             total += RECARGO_ALTA_POTENCIA;
