@@ -1,0 +1,103 @@
+/* Estilos generales de la aplicacion */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f4f6f9;
+}
+
+/* Barra superior */
+.header-bar {
+    -fx-background-color: #1e3a5f;
+    -fx-padding: 15 25;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+/* Paneles y tarjetas */
+.card-panel {
+    -fx-background-color: white;
+    -fx-border-color: #dce1e7;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 15;
+}
+
+.section-title {
+    -fx-text-fill: #1e3a5f;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* Boton guardar / nuevo */
+.btn-primary {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #15803d;
+}
+
+/* Boton editar */
+.btn-edit {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+}
+
+.btn-edit:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+/* Boton eliminar */
+.btn-danger {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+
+/* Boton cancelar / buscar */
+.btn-secondary {
+    -fx-background-color: #64748b;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #475569;
+}
+
+/* Tabla y campos bloqueados */
+.table-view {
+    -fx-border-color: #dce1e7;
+    -fx-border-radius: 4;
+}
+
+.text-field:disabled, .text-field:readonly {
+    -fx-background-color: #e2e8f0;
+    -fx-opacity: 0.85;
+}
