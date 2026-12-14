@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="470.0" spacing="12.0" stylesheets="@estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.duoc.bicirutaetf.controller.FormularioArriendoController">
+
+    <!-- Titulo de la ventana -->
+    <HBox alignment="CENTER_LEFT" styleClass="header-bar">
+        <Label fx:id="lblTituloFormulario" styleClass="header-title" text="Registrar Nuevo Arriendo"/>
+    </HBox>
+
+    <VBox spacing="12.0">
+        <padding>
+            <Insets bottom="18.0" left="22.0" right="22.0" top="10.0"/>
+        </padding>
+
+        <!-- Datos del cliente -->
+        <Label styleClass="section-title" text="1. Datos del Cliente"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="125.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <TextField fx:id="txtRut" promptText="Ej: 18456789-2" HBox.hgrow="ALWAYS"/>
+                <Button onAction="#onBuscarCliente" styleClass="btn-secondary" text="Buscar"/>
+            </HBox>
+
+            <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Correo:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtCorreo" promptText="correo@ejemplo.cl" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <rowConstraints>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+            </rowConstraints>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Datos de bicicleta y arriendo -->
+        <Label styleClass="section-title" text="2. Datos de Bicicleta y Arriendo"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="125.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtCodigo" promptText="Ej: BIC-1001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtMarca" promptText="Ej: Trek / Specialized" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Días Arriendo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtDias" promptText="1 a 365" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Tipo Bicicleta:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <HBox spacing="18.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <fx:define>
+                    <ToggleGroup fx:id="grupoTipo"/>
+                </fx:define>
+                <RadioButton fx:id="rbConvencional" onAction="#onCambiarTipo" selected="true" text="Convencional" toggleGroup="$grupoTipo"/>
+                <RadioButton fx:id="rbElectrica" onAction="#onCambiarTipo" text="Eléctrica" toggleGroup="$grupoTipo"/>
+            </HBox>
+            <rowConstraints>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+            </rowConstraints>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Especificaciones segun tipo -->
+        <Label styleClass="section-title" text="3. Especificaciones Técnicas"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="125.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Tipo Terreno:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="cmbTerreno" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Cambios:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtCambios" promptText="1 a 30" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Autonomía (km):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtAutonomia" disable="true" promptText="10 a 300" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Potencia (W):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtPotencia" disable="true" promptText="100 a 3000" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <rowConstraints>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+            </rowConstraints>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Botones de accion -->
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Button onAction="#onCancelar" styleClass="btn-secondary" text="Cancelar"/>
+            <Button onAction="#onGuardar" styleClass="btn-primary" text="Guardar Arriendo"/>
+        </HBox>
+    </VBox>
+</VBox>
