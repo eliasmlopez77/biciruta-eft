@@ -1,13 +1,10 @@
---CREACION DATABASE
-DROP
-DATABASE IF EXISTS biciruta;
-CREATE
-DATABASE IF NOT EXISTS biciruta
+-- CREACION DATABASE
+DROP DATABASE IF EXISTS biciruta;
+CREATE DATABASE IF NOT EXISTS biciruta
     CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
-USE
-biciruta;
---SECCION DE CREACION DE TABLAS
+USE biciruta;
 
+-- SECCION DE CREACION DE TABLAS
 CREATE TABLE tipo_bicicleta
 (
     id_tipo     INT         NOT NULL,
@@ -15,7 +12,6 @@ CREATE TABLE tipo_bicicleta
     CONSTRAINT pk_tipo_bicicleta PRIMARY KEY (id_tipo),
     CONSTRAINT uq_tipo_bicicleta_desc UNIQUE (descripcion)
 );
-
 
 CREATE TABLE cliente
 (
@@ -26,7 +22,6 @@ CREATE TABLE cliente
     CONSTRAINT pk_cliente PRIMARY KEY (rut),
     CONSTRAINT uq_cliente_correo UNIQUE (correo)
 );
-
 
 CREATE TABLE bicicleta
 (
@@ -43,7 +38,6 @@ CREATE TABLE bicicleta
     CONSTRAINT ck_bicicleta_estado CHECK (estado IN ('RESERVADA', 'EN_USO', 'DEVUELTA'))
 );
 
-
 CREATE TABLE bicicleta_convencional
 (
     id_bicicleta     INT         NOT NULL,
@@ -53,7 +47,6 @@ CREATE TABLE bicicleta_convencional
     CONSTRAINT ck_conv_terreno CHECK (tipo_terreno IN ('URBANA', 'MONTANA', 'RUTA')),
     CONSTRAINT ck_conv_cambios CHECK (cantidad_cambios BETWEEN 1 AND 24)
 );
-
 
 CREATE TABLE bicicleta_electrica
 (
@@ -65,8 +58,7 @@ CREATE TABLE bicicleta_electrica
     CONSTRAINT ck_elec_potencia CHECK (potencia_watts BETWEEN 250 AND 1000)
 );
 
---SECCION FOREIGN KEYS
-
+-- SECCION FOREIGN KEYS
 ALTER TABLE bicicleta
     ADD CONSTRAINT fk_bicicleta_tipo
         FOREIGN KEY (id_tipo) REFERENCES tipo_bicicleta (id_tipo),
@@ -86,7 +78,6 @@ ALTER TABLE bicicleta_electrica
 -- =====================================================================
 -- Datos iniciales de catálogo y registros ficticios de prueba
 -- =====================================================================
-
 INSERT INTO tipo_bicicleta (id_tipo, descripcion)
 VALUES (1, 'Convencional');
 INSERT INTO tipo_bicicleta (id_tipo, descripcion)
