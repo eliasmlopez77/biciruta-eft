@@ -13,9 +13,16 @@ public class ConexionBD {
     //constructor privado para evitar instanciación de esta clase, ya que solo se utilizará para obtener la conexión a la base de datos
     private ConexionBD(){}
 
-    //método estático para obtener la conexión a la base de datos que lanza una excepción de tipo SQLException en caso de error
+    //metodo estático para obtener la conexión a la base de datos que lanza una excepción de tipo SQLException en caso de error
     public static Connection getConnection()throws SQLException {
         return DriverManager.getConnection(URL, User, Password);
 
     }
+    // Cierra explícitamente una conexión abierta propagando cualquier SQLException hacia la capa superior
+    public static void closeConnection(Connection conn) throws SQLException {
+        if (conn != null && !conn.isClosed()) {
+            conn.close();
+        }
+    }
+
 }
